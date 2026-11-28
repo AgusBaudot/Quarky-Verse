@@ -104,6 +104,8 @@ public class OdysseyPlayerController : MonoBehaviour
     private PushableObject _currentPushable;
     private Quaternion _initialGrabRotation;
 
+    private bool _controlsLocked;
+
     private void Awake()
     {
         _controller = GetComponent<CharacterController>();
@@ -124,6 +126,8 @@ public class OdysseyPlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (_controlsLocked) return;
+
         HandleDash();
         HandleGrabInput();
 
@@ -138,6 +142,8 @@ public class OdysseyPlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_controlsLocked) return;
+
         if (_heldObject != null)
         {
             HoldObjectPhysics();
@@ -292,7 +298,6 @@ public class OdysseyPlayerController : MonoBehaviour
 
         Vector3 playerPivot = transform.position + Vector3.up * _holdHeightOffset;
 
-        // Compensa distancia cámara-personaje para que apuntar desde abajo tenga el mismo alcance
         float camToPlayerDist = Vector3.Dot(playerPivot - _cameraTransform2.position, _cameraTransform2.forward);
         float totalCastDistance = Mathf.Max(0f, camToPlayerDist) + _grabDistance;
 
@@ -536,7 +541,7 @@ public class OdysseyPlayerController : MonoBehaviour
     }
 
     // =========================
-    // EXTERNAL CONTROL
+    // EXTERNAL CONTROL & HEALTH/CHECKPOINT
     // =========================
 
     public void Teleport(Vector3 position, Quaternion rotation)
@@ -553,6 +558,11 @@ public class OdysseyPlayerController : MonoBehaviour
 
     public void OnControlLost()
     {
+        ResetMovementState();
+    }
+
+    public void ResetMovementState()
+    {
         if (_heldObject != null) Release();
         if (_currentPushable != null)
         {
@@ -560,8 +570,18 @@ public class OdysseyPlayerController : MonoBehaviour
             _currentPushable = null;
         }
 
-        _isDashing = false;
-        _currentMoveVelocity = Vector3.zero;
         _velocity = Vector3.zero;
+        _currentMoveVelocity = Vector3.zero;
+        _isDashing = false;
+        _isJumping = false;
+        _isJumpPressed = false;
+        _dashDirection = Vector3.zero;
+        _movementLockEndTime = 0f;
+    }
+
+    public void SetControlsLocked(bool locked)
+    {
+        _controlsLocked = locked;
+        if (locked) ResetMovementState();
     }
 }

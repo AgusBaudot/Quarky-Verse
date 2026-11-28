@@ -38,6 +38,8 @@ public class CharacterSwapManager : MonoBehaviour
     [SerializeField, Tooltip("Solid layers that block recombination if overlapping Quarky")]
     private LayerMask _invalidRecombineMask;
 
+    private bool _controlsLocked;
+
     private void Awake()
     {
         ConfigureGhostLayerCollision();
@@ -56,6 +58,8 @@ public class CharacterSwapManager : MonoBehaviour
             LastValidPosition = _quarkyCharacter.transform.position;
         }
 
+        if (_controlsLocked) return;
+
         if (Input.GetKeyDown(_toggleKey))
         {
             SwitchControl();
@@ -64,6 +68,8 @@ public class CharacterSwapManager : MonoBehaviour
 
     public void SwitchControl()
     {
+        if (_controlsLocked) return;
+
         if (CurrentMode == ControlMode.Quarky)
         {
             ApplyControlMode(ControlMode.Shrodri);
@@ -76,6 +82,23 @@ public class CharacterSwapManager : MonoBehaviour
                 return;
             }
 
+            ApplyControlMode(ControlMode.Quarky);
+        }
+    }
+
+    public void SetControlsLocked(bool locked)
+    {
+        _controlsLocked = locked;
+
+        if (_quarkyCharacter != null) _quarkyCharacter.SetControlsLocked(locked);
+        if (_shrodriCharacter != null) _shrodriCharacter.SetControlsLocked(locked);
+    }
+
+    public void ReturnToMainCharacter()
+    {
+        // Fuerza el regreso a Quarky sin chequear CanRecombine() porque va a respawnear en el checkpoint
+        if (CurrentMode != ControlMode.Quarky)
+        {
             ApplyControlMode(ControlMode.Quarky);
         }
     }
