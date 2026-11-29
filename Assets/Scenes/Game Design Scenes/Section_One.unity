@@ -3287,7 +3287,7 @@ PrefabInstance:
       propertyPath: _guideText
       value: "Hola soy QB2!! tu asistente personal. \n\nDebemos tratar de llegar
         a la universidad para acabar con toda esta locura. \n\nComo veras la constante
-        de plank no esta estable, nuestro deber es estabilizarla, vayamos a la universidad
+        de planck no esta estable, nuestro deber es estabilizarla, vayamos a la universidad
         para ver que es realmente lo que esta pasando. \n\nUtiliza \"WASD\" Para
         Moverte y \"SpaceBar\" para saltar\n\nNos vemos mas adelante!!\n"
       objectReference: {fileID: 0}
@@ -14560,6 +14560,117 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2b16e97496839014696ce1fd202906b2, type: 3}
   m_PrefabInstance: {fileID: 1580556789}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &320995791
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 378511650928836778, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_Size.x
+      value: 30.343643
+      objectReference: {fileID: 0}
+    - target: {fileID: 378511650928836778, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_Size.y
+      value: 5.5063877
+      objectReference: {fileID: 0}
+    - target: {fileID: 378511650928836778, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_Size.z
+      value: 22.869162
+      objectReference: {fileID: 0}
+    - target: {fileID: 378511650928836778, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_Center.x
+      value: -7.287037
+      objectReference: {fileID: 0}
+    - target: {fileID: 378511650928836778, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_Center.y
+      value: -2.2531939
+      objectReference: {fileID: 0}
+    - target: {fileID: 378511650928836778, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_Center.z
+      value: 6.0478334
+      objectReference: {fileID: 0}
+    - target: {fileID: 604592072819572863, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: _guideText
+      value: "\xA1Esos \xE1tomos son la clave! Debes coleccionarlos para reducir
+        la constante de Planck y lograr calmar todo este caos.\n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 935918567969852258, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.08285324
+      objectReference: {fileID: 0}
+    - target: {fileID: 935918567969852258, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 935918567969852258, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.9965618
+      objectReference: {fileID: 0}
+    - target: {fileID: 935918567969852258, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 935918567969852258, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -189.505
+      objectReference: {fileID: 0}
+    - target: {fileID: 2160205161880016475, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_Name
+      value: QB2_GuideZone
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283961784546251599, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -49.0238
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283961784546251599, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 8.551984
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283961784546251599, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 20.110863
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283961784546251599, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283961784546251599, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283961784546251599, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283961784546251599, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283961784546251599, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283961784546251599, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283961784546251599, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8541025788093748279, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
+      propertyPath: m_text
+      value: "\xA1Esos \xE1tomos son la clave! Debes coleccionarlos para reducir
+        la constante de Planck y lograr calmar todo este caos.\n"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
 --- !u!1001 &321270293
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29300,8 +29411,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 604592072819572863, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
       propertyPath: _guideText
-      value: "Cuiado esas son particulas subatomicas malvadas que tomaron un inmenso
-        tama\xF1o,  para acabar con ellas debes de saltarles encima y lograras destruirlas"
+      value: "\xA1Cuidado! Esas son part\xEDculas subat\xF3micas malvadas que alcanzaron
+        un tama\xF1o inmenso. Para acabar con ellas, debes saltarles encima y lograr\xE1s
+        destruirlas."
       objectReference: {fileID: 0}
     - target: {fileID: 2160205161880016475, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
       propertyPath: m_Name
@@ -58522,6 +58634,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4259020989930860016, guid: 9dae4eed15981dd44881c1b020401cb2, type: 3}
+      propertyPath: _checkpointManager
+      value: 
+      objectReference: {fileID: 774730251}
     - target: {fileID: 4452880655106288980, guid: 9dae4eed15981dd44881c1b020401cb2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 44.44
@@ -75872,6 +75988,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4259020989930860016, guid: 9dae4eed15981dd44881c1b020401cb2, type: 3}
+      propertyPath: _checkpointManager
+      value: 
+      objectReference: {fileID: 774730251}
     - target: {fileID: 4452880655106288980, guid: 9dae4eed15981dd44881c1b020401cb2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -53.24087
@@ -118500,8 +118620,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 604592072819572863, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
       propertyPath: _guideText
-      value: "Presiona la tecla F para accionar los botones\nEn Este caso Abre la
-        Puerta que est\xE1 detras mia"
+      value: "Presiona [F] para accionar los botones. \n\xA1Este abrir\xE1 la puerta
+        que est\xE1 detr\xE1s de m\xED!"
       objectReference: {fileID: 0}
     - target: {fileID: 2160205161880016475, guid: 297d148f8a52f06448e3fa533de02a44, type: 3}
       propertyPath: m_Name
@@ -119150,3 +119270,4 @@ SceneRoots:
   - {fileID: 1075772769}
   - {fileID: 1461649018}
   - {fileID: 1148742584}
+  - {fileID: 320995791}
