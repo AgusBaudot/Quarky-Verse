@@ -51,6 +51,31 @@ public class CollapseGlassesController : MonoBehaviour
         }
         
     }
+    
+    private void OnDisable()
+    {
+        if (_isActive)
+        {
+            StopAllCoroutines();
+            foreach (var controller in _collapsedObjects)
+                if (controller != null) controller.Restore();
+            _collapsedObjects.Clear();
+
+            if (_firstPersonCamera != null) _firstPersonCamera.enabled = false;
+            if (_thirdPersonCamera != null) _thirdPersonCamera.enabled = true;
+
+            if (_currentHighlight != null)
+            {
+                _currentHighlight.SetHighlight(false);
+                _currentHighlight = null;
+            }
+
+            _currentTarget = null;
+            _isActive = false;
+            OnTargetHovered?.Invoke(null);
+            OnGlassesToggled?.Invoke(false);
+        }
+    }
 
     //Uses Quantum registry instead of Physics.OverlapSphere.
     //Detection is now fully independent of collider state.

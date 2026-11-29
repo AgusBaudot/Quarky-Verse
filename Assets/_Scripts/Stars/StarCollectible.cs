@@ -14,14 +14,14 @@ public class StarCollectible : MonoBehaviour
     [SerializeField] private string _playerTag = "Player";
 
     [Header("Comportamiento")]
-    [SerializeField, Tooltip("Tiempo en segundos antes de teletransportarte al Checkpoint Central (0 = instantáneo)")]
+    [SerializeField, Tooltip("Tiempo en segundos antes de teletransportarte al Checkpoint Central (0 = instantï¿½neo)")]
     private float _returnDelay = 0f;
-    [SerializeField, Tooltip("Si está activo, borra el último checkpoint intermedio al volver al central")]
+    [SerializeField, Tooltip("Si estï¿½ activo, borra el ï¿½ltimo checkpoint intermedio al volver al central")]
     private bool _resetActiveCheckpoint = true;
-    [SerializeField, Tooltip("Si está activo, restaura la vida al agarrar la estrella")]
+    [SerializeField, Tooltip("Si estï¿½ activo, restaura la vida al agarrar la estrella")]
     private bool _resetHealthOnReturn = true;
 
-    [Header("Eventos (Opcional: sonido, partículas, UI)")]
+    [Header("Eventos (Opcional: sonido, partï¿½culas, UI)")]
     [SerializeField] private UnityEvent _onCollected;
 
     private bool _isCollected;
@@ -77,7 +77,7 @@ public class StarCollectible : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"StarCollectible ({name}): no se encontró CheckpointManager.", this);
+            Debug.LogWarning($"StarCollectible ({name}): no se encontrï¿½ CheckpointManager.", this);
         }
 
         Destroy(gameObject);
@@ -86,6 +86,7 @@ public class StarCollectible : MonoBehaviour
     private bool IsPlayer(Collider other)
     {
         if (other.CompareTag(_playerTag)) return true;
+        if (other.GetComponentInParent<OdysseyPlayerController>() != null) return true;
 
         CharacterController cc = other.GetComponentInParent<CharacterController>();
         return cc != null && cc.CompareTag(_playerTag);

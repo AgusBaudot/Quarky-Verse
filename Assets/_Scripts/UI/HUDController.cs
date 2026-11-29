@@ -6,17 +6,25 @@ public class HUDController : MonoBehaviour
 {
     [Header("Health Medallion")]
     [SerializeField] private Image[] _heartIcons;
+    [SerializeField] private Color _activeHeartColor = Color.white;
+    [SerializeField] private Color _emptyHeartColor = Color.black;
     [SerializeField] private TextMeshProUGUI _healthText;
 
     [Header("Planck Bar")]
-    [SerializeField] private RectTransform _sliderNode;
-    [SerializeField] private RectTransform[] _segmentSnapPoints;
+    [SerializeField] private Slider _planckSlider;
+    [SerializeField] private Image _planckFillImage;
+
+    [Header("Stars Counter")]
+    [SerializeField] private Image[] _miniStarIcons;
+    [SerializeField] private Color _collectedStarColor = Color.white;
+    [SerializeField] private Color _uncollectedStarColor = new Color(0.15f, 0.15f, 0.15f, 0.85f);
 
     [Header("Quantum Devices")]
     [SerializeField] private Image _gogglesTimerRing;
-    [SerializeField] private TextMeshProUGUI _braceletStateText;
-    [SerializeField] private Image _particleHemisphere;
-    [SerializeField] private Image _waveHemisphere;
+    [SerializeField] private Image _braceletAura;
+    [SerializeField] private Image _braceletIcon;
+    [SerializeField] private Color _quarkyColor = new Color(1f, 0.5f, 0f);
+    [SerializeField] private Color _shrodriColor = Color.cyan;
 
     [Header("Goggles Overlay")]
     [SerializeField] private GameObject _visorOverlay;
@@ -25,22 +33,27 @@ public class HUDController : MonoBehaviour
     [SerializeField] private Color _minorColor = Color.cyan;
     [SerializeField] private Color _majorColor = Color.red;
 
+    private int _lastDisplayedStars = -1;
+
     private void OnEnable()
     {
-        if (PlanckBar.Instance != null)
-            PlanckBar.Instance.OnThresholdChanged += UpdatePlanckVisuals;
-
+        PlayerHealth.OnHealthChanged += UpdateHealthVisuals;
+        StarCollectible.OnStarCollected += UpdateStarsVisuals;
         CharacterSwapManager.OnControlModeChanged += UpdateBraceletState;
         CollapseGlassesController.OnGlassesToggled += ToggleGogglesOverlay;
         CollapseGlassesController.OnTimerUpdated += UpdateGogglesTimer;
         CollapseGlassesController.OnTargetHovered += UpdateCrosshair;
     }
 
+    private void Start()
+    {
+        SyncInitialUIState();
+    }
+
     private void OnDisable()
     {
-        if (PlanckBar.Instance != null)
-            PlanckBar.Instance.OnThresholdChanged -= UpdatePlanckVisuals;
-
+        PlayerHealth.OnHealthChanged -= UpdateHealthVisuals;
+        StarCollectible.OnStarCollected -= UpdateStarsVisuals;
         CharacterSwapManager.OnControlModeChanged -= UpdateBraceletState;
         CollapseGlassesController.OnGlassesToggled -= ToggleGogglesOverlay;
         CollapseGlassesController.OnTimerUpdated -= UpdateGogglesTimer;
@@ -49,55 +62,98 @@ public class HUDController : MonoBehaviour
 
     private void Update()
     {
-        //TODO: PlayerHealth integration and event subscription.
+        // Respaldo: asegura que el contador visual siempre coincida con las estrellas recogidas
+        if (StarCollectible.TotalStarsCollected != _lastDisplayedStars)
+        {
+            UpdateStarsVisuals(StarCollectible.TotalStarsCollected);
+        }
+    }
+
+    private void SyncInitialUIState()
+    {
+        if (PlayerHealth.Instance != null)
+            UpdateHealthVisuals(PlayerHealth.Instance.CurrentHealth, PlayerHealth.Instance.MaxHealth);
+
+        UpdateStarsVisuals(StarCollectible.TotalStarsCollected);
+
+        // Respeta el arte original del degradado de la barra de Planck sin teñirlo
+        if (_planckFillImage != null)
+            _planckFillImage.color = Color.white;
+
+        CharacterSwapManager swapManager = FindObjectOfType<CharacterSwapManager>();
+        if (swapManager != null)
+            UpdateBraceletState(swapManager.CurrentMode);
+
+        ToggleGogglesOverlay(false);
+        UpdateCrosshair(null);
     }
 
     private void UpdateHealthVisuals(int current, int max)
     {
-        _healthText.text = $"{current} / {max} HP";
+        if (_healthText != null)
+            _healthText.text = $"{current} / {max} HP";
+
+        if (_heartIcons == null || _heartIcons.Length == 0) return;
+
+        float healthPerHeart = (float)max / _heartIcons.Length;
         for (int i = 0; i < _heartIcons.Length; i++)
         {
-            _heartIcons[i].enabled = i < current; 
+            if (_heartIcons[i] == null) continue;
+            bool hasHeart = current > (i * healthPerHeart);
+            _heartIcons[i].enabled = true;
+            _heartIcons[i].color = hasHeart ? _activeHeartColor : _emptyHeartColor;
         }
     }
 
-    private void UpdatePlanckVisuals(QuantumThreshold currentLevel)
+    private void UpdateStarsVisuals(int totalCollected)
     {
-        int snapIndex = (int)currentLevel;
-        if (snapIndex >= 0 && snapIndex < _segmentSnapPoints.Length)
+        _lastDisplayedStars = totalCollected;
+
+        if (_miniStarIcons == null || _miniStarIcons.Length == 0) return;
+
+        for (int i = 0; i < _miniStarIcons.Length; i++)
         {
-            _sliderNode.position = _segmentSnapPoints[snapIndex].position;
+            if (_miniStarIcons[i] == null) continue;
+            bool isCollected = i < totalCollected;
+            _miniStarIcons[i].enabled = true;
+            _miniStarIcons[i].color = isCollected ? _collectedStarColor : _uncollectedStarColor;
         }
     }
 
     private void UpdateBraceletState(ControlMode mode)
     {
         bool isShrodri = mode == ControlMode.Shrodri;
+        Color activeColor = isShrodri ? _shrodriColor : _quarkyColor;
 
-        _braceletStateText.text = isShrodri ? "WAVE" : "PARTICLE";
-        _particleHemisphere.color = isShrodri ? Color.gray : new Color(1f, 0.5f, 0f);
-        _waveHemisphere.color = isShrodri ? Color.cyan : Color.gray;
+        if (_braceletAura != null)
+            _braceletAura.color = activeColor;
     }
 
     private void ToggleGogglesOverlay(bool isActive)
     {
-        _visorOverlay.SetActive(isActive);
-        if (!isActive) _gogglesTimerRing.fillAmount = 1f;
+        if (_visorOverlay != null)
+            _visorOverlay.SetActive(isActive);
+
+        if (!isActive && _gogglesTimerRing != null)
+            _gogglesTimerRing.fillAmount = 1f;
     }
 
     private void UpdateGogglesTimer(float percentage)
     {
-        _gogglesTimerRing.fillAmount = percentage;
+        if (_gogglesTimerRing != null)
+            _gogglesTimerRing.fillAmount = Mathf.Clamp01(percentage);
     }
 
     private void UpdateCrosshair(QuantumObjectRole? role)
     {
+        if (_crosshairImage == null) return;
+
         if (role == null || role == QuantumObjectRole.Decorative)
         {
             _crosshairImage.color = _neutralColor;
             return;
         }
-        
+
         _crosshairImage.color = role == QuantumObjectRole.PuzzleObject ? _minorColor : _majorColor;
     }
 }

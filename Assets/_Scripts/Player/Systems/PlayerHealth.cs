@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,6 +6,7 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     public static PlayerHealth Instance { get; private set; }
+    public static event Action<int, int> OnHealthChanged; // <--- NUEVO EVENTO
 
     [Header("Health")]
     [SerializeField] private int _maxHealth = 100;
@@ -22,7 +24,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private float _knockbackDuration = 0.2f;
 
     [Header("Visual")]
-    [SerializeField, Tooltip("Opcional: si se deja vacío, parpadea automáticamente el modelo del personaje activo (Quarky o Shrodri)")]
+    [SerializeField, Tooltip("Opcional: si se deja vacÃ­o, parpadea automÃ¡ticamente el modelo del personaje activo (Quarky o Shrodri)")]
     private GameObject _visualModel;
 
     [Header("Respawn")]
@@ -49,6 +51,7 @@ public class PlayerHealth : MonoBehaviour
         _characterSwapManager = FindObjectOfType<CharacterSwapManager>();
         Instance = this;
         _currentHealth = _maxHealth;
+        OnHealthChanged?.Invoke(_currentHealth, _maxHealth); // <--- NOTIFICA INICIO
     }
 
     public void TakeDamage(int damage)
@@ -62,7 +65,8 @@ public class PlayerHealth : MonoBehaviour
 
         _currentHealth -= damage;
         _currentHealth = Mathf.Max(_currentHealth, 0);
-        Debug.Log($"Player recibió {damage} de daño. HP: {_currentHealth}/{_maxHealth}");
+        OnHealthChanged?.Invoke(_currentHealth, _maxHealth); // <--- NOTIFICA DAÃ‘O
+        Debug.Log($"Player recibiÃ³ {damage} de daÃ±o. HP: {_currentHealth}/{_maxHealth}");
 
         if (_currentHealth <= 0)
         {
@@ -145,7 +149,6 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
 
-        // Nunca usa SetActive(false) para evitar apagar scripts o cortar corrutinas
         Transform targetRoot = _visualModel != null ? _visualModel.transform : GetActiveVisualRoot();
         if (targetRoot == null) return;
 
@@ -233,7 +236,7 @@ public class PlayerHealth : MonoBehaviour
         }
         else
         {
-            Debug.LogError("PlayerHealth: no se encontró CheckpointManager. Restaurando salud para evitar bloqueo.");
+            Debug.LogError("PlayerHealth: no se encontrÃ³ CheckpointManager. Restaurando salud para evitar bloqueo.");
             ResetHealth();
         }
 
@@ -244,6 +247,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (_isDead) return;
         _currentHealth = Mathf.Min(_currentHealth + amount, _maxHealth);
+        OnHealthChanged?.Invoke(_currentHealth, _maxHealth); // <--- NOTIFICA CURACIÃ“N
     }
 
     public void ResetHealth()
@@ -251,6 +255,7 @@ public class PlayerHealth : MonoBehaviour
         _currentHealth = _maxHealth;
         _isDead = false;
         _isInvulnerable = false;
+        OnHealthChanged?.Invoke(_currentHealth, _maxHealth); // <--- NOTIFICA RESPAWN
 
         if (_invulnerabilityCoroutine != null)
         {
