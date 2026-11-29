@@ -26,8 +26,8 @@ public class HUDController : MonoBehaviour
     [SerializeField] private Color _quarkyColor = new Color(1f, 0.5f, 0f);
     [SerializeField] private Color _shrodriColor = Color.cyan;
 
-    [Header("Goggles Overlay")]
-    [SerializeField] private GameObject _visorOverlay;
+    [Header("Goggles Overlay")] [SerializeField]
+    private GameObject _visorOverlay;
     [SerializeField] private Image _crosshairImage;
     [SerializeField] private Color _neutralColor = Color.white;
     [SerializeField] private Color _minorColor = Color.cyan;
