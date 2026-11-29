@@ -5,16 +5,10 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/Game Design Scenes/OLD/HUB.unity
-    guid: 720bb7770118fde40b1559e55145349d
-  - enabled: 0
-    path: Assets/Scenes/Game Design Scenes/OLD/CentralHUB.unity
-    guid: 532a8419c2632f249aa524d9bd9a1db9
-  - enabled: 0
-    path: Assets/Scenes/Game Design Scenes/GameDesignScene.unity
-    guid: e180cdb36d76dc94199f0a6bff037a10
   - enabled: 1
-    path: Assets/Scenes/Game Design Scenes/OLD/New_Level.unity
-    guid: 80c5a8c45d3021e4f9d96e179271cd64
+    path: Assets/Scenes/Main Menu.unity
+    guid: 4d5b4438c265b734a8753dd0aaa1cc24
+  - enabled: 1
+    path: Assets/Scenes/Game Design Scenes/Section_One.unity
+    guid: 702f2b46d2da95b49a5536f647101f23
   m_configObjects: {}

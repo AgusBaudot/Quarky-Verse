@@ -389,6 +389,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1116896109 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -4051660248272895683, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+  m_PrefabInstance: {fileID: 1865702691}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2caab59764c840f49e5780e12bb3cd0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1495002835
 GameObject:
   m_ObjectHideFlags: 0
@@ -638,9 +649,45 @@ PrefabInstance:
       propertyPath: m_SpriteState.m_HighlightedSprite
       value: 
       objectReference: {fileID: 21300000, guid: 30110aad6457ad54a8b88e042c094752, type: 3}
+    - target: {fileID: 564008922106374887, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 564008922106374887, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 564008922106374887, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 11500000, guid: 6c1c8a964f834494a9be507dfe077348, type: 3}
+    - target: {fileID: 564008922106374887, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 564008922106374887, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: set_name
+      objectReference: {fileID: 0}
+    - target: {fileID: 564008922106374887, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 564008922106374887, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Section_One
+      objectReference: {fileID: 0}
+    - target: {fileID: 564008922106374887, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1204545449340147983, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
       propertyPath: m_Transition
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1204545449340147983, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_Interactable
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1204545449340147983, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
       propertyPath: m_SpriteState.m_PressedSprite
@@ -863,6 +910,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: c763becfb3c3de04fa8866bf92066ed3, type: 3}
     - target: {fileID: 2764789212837988997, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764789212837988997, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764789212837988997, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764789212837988997, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
       propertyPath: m_PreserveAspect
       value: 0
       objectReference: {fileID: 0}
@@ -998,6 +1057,34 @@ PrefabInstance:
       propertyPath: m_SpriteState.m_HighlightedSprite
       value: 
       objectReference: {fileID: 21300000, guid: 30110aad6457ad54a8b88e042c094752, type: 3}
+    - target: {fileID: 5988295906006645857, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5988295906006645857, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5988295906006645857, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1116896109}
+    - target: {fileID: 5988295906006645857, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5988295906006645857, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ConfirmQuit
+      objectReference: {fileID: 0}
+    - target: {fileID: 5988295906006645857, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MainMenuController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5988295906006645857, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5992398485338153955, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
       propertyPath: m_Type
       value: 0
@@ -1013,6 +1100,10 @@ PrefabInstance:
     - target: {fileID: 5994356961990531972, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
       propertyPath: m_Transition
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5994356961990531972, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: m_Interactable
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5994356961990531972, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
       propertyPath: m_SpriteState.m_PressedSprite
