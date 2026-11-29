@@ -625,6 +625,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4051660248272895683, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: _newGameScene
+      value: BUILD
+      objectReference: {fileID: 0}
+    - target: {fileID: -4051660248272895683, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
+      propertyPath: _continueScene
+      value: BUILD
+      objectReference: {fileID: 0}
     - target: {fileID: 355832765211215068, guid: 9e7d1742e4db8a049b8646e7a5e8afa8, type: 3}
       propertyPath: m_IsActive
       value: 0
