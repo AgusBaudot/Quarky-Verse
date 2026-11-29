@@ -17,10 +17,6 @@ public class ComicSequenceController : MonoBehaviour
         public List<Image> frames = new List<Image>();
     }
 
-    [Header("UI References")]
-    [Tooltip("GameObject raíz o Canvas del HUD que debe ocultarse hasta que termine la historieta.")]
-    [SerializeField] private GameObject _gameplayHud;
-
     [Header("Pages")]
     [SerializeField] private List<ComicPage> _pages = new List<ComicPage>();
     [SerializeField] private bool _playOnStart = true;
@@ -39,14 +35,6 @@ public class ComicSequenceController : MonoBehaviour
     private Coroutine _sequenceCoroutine;
     private bool _skipRequested;
     private bool _isPlaying;
-
-    private void Awake()
-    {
-        if (_playOnStart && _gameplayHud != null)
-        {
-            _gameplayHud.SetActive(false);
-        }
-    }
 
     private void Start()
     {
@@ -77,12 +65,6 @@ public class ComicSequenceController : MonoBehaviour
     {
         _isPlaying = true;
         Time.timeScale = 0f;
-
-        if (_gameplayHud != null)
-        {
-            _gameplayHud.SetActive(false);
-        }
-
         OnComicStarted?.Invoke();
 
         PrepareAllPagesHidden();
@@ -217,12 +199,6 @@ public class ComicSequenceController : MonoBehaviour
     {
         _isPlaying = false;
         Time.timeScale = 1f;
-
-        if (_gameplayHud != null)
-        {
-            _gameplayHud.SetActive(true);
-        }
-
         OnComicCompleted?.Invoke();
 
         if (_disableOnComplete)
@@ -236,10 +212,6 @@ public class ComicSequenceController : MonoBehaviour
         if (_isPlaying)
         {
             Time.timeScale = 1f;
-            if (_gameplayHud != null)
-            {
-                _gameplayHud.SetActive(true);
-            }
         }
     }
 }
