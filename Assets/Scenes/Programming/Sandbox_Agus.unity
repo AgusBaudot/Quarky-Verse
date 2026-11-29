@@ -872,7 +872,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &494744853
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2130,7 +2130,7 @@ MonoBehaviour:
     frames:
     - {fileID: 1751826449}
     - {fileID: 958213465}
-  _playOnStart: 1
+  _playOnStart: 0
   _disableOnComplete: 1
   _frameFadeInDuration: 0.6
   _delayBetweenFrames: 1.2
