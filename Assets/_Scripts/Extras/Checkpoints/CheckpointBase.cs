@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
-public class Checkpoint : MonoBehaviour
+public class CheckpointBase: MonoBehaviour
 {
     [SerializeField] private CheckpointManager _checkpointManager;
     [SerializeField] private string _playerTag = "Player";
@@ -18,7 +18,7 @@ public class Checkpoint : MonoBehaviour
         if (_checkpointManager == null)
         {
             Debug.LogWarning("No se encontró CheckpointManager.", this);
-            return;
+            return; 
         }
         _checkpointManager.SetCheckpoint(transform);
     }

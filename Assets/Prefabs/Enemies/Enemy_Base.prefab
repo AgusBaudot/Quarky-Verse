@@ -52,8 +52,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1, z: 2.1}
+  m_Center: {x: 0, y: 0, z: 0.92937756}
 --- !u!114 &3798785827269602058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66,6 +66,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bf1232dc6df41758df708ed7853af00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _damage: 1
   _useCollisionInsteadOfTrigger: 0
   _targetLayer:
     serializedVersion: 2

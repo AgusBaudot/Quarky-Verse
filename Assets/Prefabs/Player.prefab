@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 1000668277021007903}
   - component: {fileID: 3252664068936429806}
   - component: {fileID: 714491632571966236}
+  - component: {fileID: 3237002510581243594}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -165,6 +166,7 @@ MonoBehaviour:
   _earlyJumpCutoff: 0.5
   _terminalVelocity: -20
   _groundedGravity: -2
+  _landingPauseDuration: 0.15
   _dashSpeed: 24
   _dashDuration: 0.2
   _dashCooldown: 1
@@ -176,10 +178,19 @@ MonoBehaviour:
     m_Bits: 64
   _cameraTransform: {fileID: 0}
   _cameraTransform2: {fileID: 0}
+  _playerCollider: {fileID: 0}
   _grabDistance: 5
+  _grabRadius: 0.5
   _holdDistance: 2
-  _grabLerpSpeed: 15
-  _holdWallOffset: 0.3
+  _holdHeightOffset: 1.2
+  _holdFollowSpeed: 20
+  _maxHoldVelocity: 25
+  _playerAvoidRadius: 1.1
+  _maxBreakDistance: 4.5
+  _rotateWithCameraY: 1
+  _obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   _pushAngleThreshold: 0.5
 --- !u!114 &1000668277021007903
 MonoBehaviour:
@@ -197,7 +208,6 @@ MonoBehaviour:
   _radius: 10
   _thirdPersonCamera: {fileID: 0}
   _firstPersonCamera: {fileID: 0}
-  _timerUI: {fileID: 0}
 --- !u!114 &3252664068936429806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229,6 +239,26 @@ MonoBehaviour:
   _startupTime: 0.1
   _activeFramesDuration: 0.2
   _attackCooldown: 0.5
+--- !u!114 &3237002510581243594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1531558579533397619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 316bb0f94017f5e4b9523247c5a9b481, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _maxHealth: 3
+  _invulnerabilityDuration: 1.5
+  _blinkInterval: 0.1
+  _knockbackForce: 4
+  _knockbackDuration: 0.2
+  _visualModel: {fileID: 1531558579533397619}
+  _checkpointManager: {fileID: 0}
+  _respawnDelay: 0.5
 --- !u!1 &6047207638714021656
 GameObject:
   m_ObjectHideFlags: 0
@@ -326,6 +356,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bf1232dc6df41758df708ed7853af00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _damage: 1
   _useCollisionInsteadOfTrigger: 0
   _targetLayer:
     serializedVersion: 2

@@ -7,7 +7,12 @@ public class CheckpointManager : MonoBehaviour
     [SerializeField] private PlayerHealth _playerHealth;
     [SerializeField] private CharacterSwapManager _characterSwapManager;
 
+    [Header("Checkpoint Central (Principal)")]
+    [SerializeField, Tooltip("Arrastrá acá el Checkpoint central/inicial del nivel")]
+    private Transform _centralCheckpoint;
+
     private CharacterController _characterController;
+    private OdysseyPlayerController _playerController;
 
     private Vector3 _startPosition;
     private Quaternion _startRotation;
@@ -29,9 +34,19 @@ public class CheckpointManager : MonoBehaviour
         }
 
         _characterController = _player.GetComponent<CharacterController>();
+        _playerController = _player.GetComponent<OdysseyPlayerController>();
 
-        _startPosition = _player.position;
-        _startRotation = _player.rotation;
+        if (_centralCheckpoint != null)
+        {
+            _startPosition = _centralCheckpoint.position;
+            _startRotation = _centralCheckpoint.rotation;
+        }
+        else
+        {
+            _startPosition = _player.position;
+            _startRotation = _player.rotation;
+        }
+
         _checkpointPosition = _startPosition;
         _checkpointRotation = _startRotation;
     }
@@ -42,8 +57,7 @@ public class CheckpointManager : MonoBehaviour
         _checkpointPosition = checkpoint.position;
         _checkpointRotation = checkpoint.rotation;
         _hasCheckpoint = true;
-        Debug.Log("Checkpoint activado: " + checkpoint.name);
-        Debug.Log($"Checkpoint guardado en {_checkpointPosition}", this);
+        Debug.Log($"Checkpoint activado: {checkpoint.name} en {_checkpointPosition}", this);
     }
 
     public void RespawnPlayer()
@@ -53,21 +67,54 @@ public class CheckpointManager : MonoBehaviour
 
     public void RespawnPlayer(bool resetHealth)
     {
+        Vector3 spawnPosition = _hasCheckpoint ? _checkpointPosition : GetCentralPosition();
+        Quaternion spawnRotation = _hasCheckpoint ? _checkpointRotation : GetCentralRotation();
+
+        TeleportPlayerTo(spawnPosition, spawnRotation, resetHealth);
+        Debug.Log($"Respawn: checkpoint activo={_hasCheckpoint}, destino={spawnPosition}", this);
+    }
+
+    public void ReturnToCentralCheckpoint(bool resetActiveCheckpoint = true, bool resetHealth = true)
+    {
+        Vector3 centralPos = GetCentralPosition();
+        Quaternion centralRot = GetCentralRotation();
+
+        if (resetActiveCheckpoint)
+        {
+            _hasCheckpoint = false;
+            _checkpointPosition = centralPos;
+            _checkpointRotation = centralRot;
+        }
+
+        TeleportPlayerTo(centralPos, centralRot, resetHealth);
+        Debug.Log($"Regreso al Checkpoint Central en {centralPos}", this);
+    }
+
+    private void TeleportPlayerTo(Vector3 position, Quaternion rotation, bool resetHealth)
+    {
         if (_characterSwapManager != null) _characterSwapManager.ReturnToMainCharacter();
         if (_player == null) return;
 
-        Vector3 spawnPosition = _hasCheckpoint ? _checkpointPosition : _startPosition;
-        Quaternion spawnRotation = _hasCheckpoint ? _checkpointRotation : _startRotation;
+        if (_playerController != null) _playerController.ResetMovementState();
 
         bool controllerWasEnabled = _characterController != null && _characterController.enabled;
         if (controllerWasEnabled) _characterController.enabled = false;
 
-        _player.SetPositionAndRotation(spawnPosition, spawnRotation);
+        _player.SetPositionAndRotation(position, rotation);
+        Physics.SyncTransforms();
 
         if (controllerWasEnabled) _characterController.enabled = true;
 
         if (resetHealth && _playerHealth != null) _playerHealth.ResetHealth();
+    }
 
-        Debug.Log($"Respawn: checkpoint activo={_hasCheckpoint}, jugador={_player.name}, destino={spawnPosition}", this);
+    private Vector3 GetCentralPosition()
+    {
+        return _centralCheckpoint != null ? _centralCheckpoint.position : _startPosition;
+    }
+
+    private Quaternion GetCentralRotation()
+    {
+        return _centralCheckpoint != null ? _centralCheckpoint.rotation : _startRotation;
     }
 }
