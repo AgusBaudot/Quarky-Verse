@@ -1,9 +1,12 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 
 public class MainMenuController : MonoBehaviour
 {
+    [Header("Scenes")]
+    [SerializeField] private string _newGameScene = "Section_One";
+    [SerializeField] private string _continueScene = "Section_One";
+
     [Header("Buttons")]
     [SerializeField] private Button _continueButton;
     [SerializeField] private Button _newGameButton;
@@ -11,7 +14,7 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Button _creditsButton;
     [SerializeField] private Button _quitButton;
 
-    [Header("Panels & Modals")]
+    [Header("Panels & Modals (Opcional)")]
     [SerializeField] private GameObject _mainMenuPanel;
     [SerializeField] private GameObject _newGameModal;
     [SerializeField] private GameObject _quitModal;
@@ -20,14 +23,23 @@ public class MainMenuController : MonoBehaviour
 
     private void Start()
     {
-        _continueButton.onClick.AddListener(ContinueGame);
-        _newGameButton.onClick.AddListener(() => OpenPanel(_newGameModal));
-        _optionsButton.onClick.AddListener(() => OpenPanel(_optionsPanel));
-        _creditsButton.onClick.AddListener(() => OpenPanel(_creditsPanel));
-        _quitButton.onClick.AddListener(() => OpenPanel(_quitModal));
+        if (_continueButton != null)
+        {
+            _continueButton.onClick.AddListener(ContinueGame);
+            _continueButton.interactable = CheckForGlobalSave();
+        }
 
-        bool hasSave = CheckForGlobalSave();
-        _continueButton.interactable = hasSave;
+        if (_newGameButton != null)
+            _newGameButton.onClick.AddListener(OnNewGameClicked);
+
+        if (_optionsButton != null)
+            _optionsButton.onClick.AddListener(() => OpenPanel(_optionsPanel));
+
+        if (_creditsButton != null)
+            _creditsButton.onClick.AddListener(() => OpenPanel(_creditsPanel));
+
+        if (_quitButton != null)
+            _quitButton.onClick.AddListener(OnQuitClicked);
 
         ShowMainMenu();
     }
@@ -40,41 +52,56 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
-    private void ContinueGame()
+    private void OnNewGameClicked()
     {
-        //TODO: fade to black.
-        SceneManager.LoadScene("GameplayScene");
+        if (_newGameModal != null)
+            OpenPanel(_newGameModal);
+        else
+            ConfirmNewGame();
+    }
+
+    private void OnQuitClicked()
+    {
+        if (_quitModal != null)
+            OpenPanel(_quitModal);
+        else
+            ConfirmQuit();
+    }
+
+    public void ContinueGame()
+    {
+        SceneNavigationSystem.Instance.LoadScene(_continueScene);
     }
 
     public void ConfirmNewGame()
     {
-        //TODO: Wipe save data logic here.
-        SceneManager.LoadScene("Zone0_Intro");
+        SceneNavigationSystem.Instance.LoadScene(_newGameScene);
     }
 
     public void ConfirmQuit()
     {
-        Application.Quit();
+        SceneNavigationSystem.Instance.QuitGame();
     }
 
     public void ShowMainMenu()
     {
-        _newGameModal.SetActive(false);
-        _quitModal.SetActive(false);
-        _optionsPanel.SetActive(false);
-        _creditsPanel.SetActive(false);
-        _mainMenuPanel.SetActive(true);
+        if (_newGameModal != null) _newGameModal.SetActive(false);
+        if (_quitModal != null) _quitModal.SetActive(false);
+        if (_optionsPanel != null) _optionsPanel.SetActive(false);
+        if (_creditsPanel != null) _creditsPanel.SetActive(false);
+        if (_mainMenuPanel != null) _mainMenuPanel.SetActive(true);
     }
 
     private void OpenPanel(GameObject panel)
     {
-        _mainMenuPanel.SetActive(false);
+        if (panel == null) return;
+
+        if (_mainMenuPanel != null) _mainMenuPanel.SetActive(false);
         panel.SetActive(true);
     }
 
     private bool CheckForGlobalSave()
     {
-        //TODO: interface with SaveManager here
-        return false; 
+        return false;
     }
 }
