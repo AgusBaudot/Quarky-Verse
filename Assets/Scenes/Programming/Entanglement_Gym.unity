@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571376, b: 0.30692244, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1059,7 +1059,6 @@ MonoBehaviour:
   _radius: 10
   _thirdPersonCamera: {fileID: 167813210}
   _firstPersonCamera: {fileID: 919058231}
-  _timerUI: {fileID: 992097318}
 --- !u!143 &521882340
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1175,9 +1174,15 @@ MonoBehaviour:
   _acceleration: 20
   _deceleration: 25
   _turnSmoothTime: 0.1
-  _jumpHeight: 3
-  _gravity: -15
+  _movementInputThreshold: 0.1
+  _directionChangeMultiplier: 1
+  _maxJumpHeight: 3
+  _maxJumpTime: 0.75
   _fallMultiplier: 2
+  _earlyJumpCutoff: 0.5
+  _terminalVelocity: -20
+  _groundedGravity: -2
+  _landingPauseDuration: 0.15
   _dashSpeed: 24
   _dashDuration: 0.2
   _dashCooldown: 1
@@ -1188,10 +1193,21 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   _cameraTransform: {fileID: 167813213}
-  _grabDistance: 5
-  _holdDistance: 2
   _cameraTransform2: {fileID: 919058232}
-  _pushForce: 10
+  _playerCollider: {fileID: 0}
+  _grabDistance: 5
+  _grabRadius: 0.5
+  _holdDistance: 2
+  _holdHeightOffset: 1.2
+  _holdFollowSpeed: 20
+  _maxHoldVelocity: 25
+  _playerAvoidRadius: 1.1
+  _maxBreakDistance: 4.5
+  _rotateWithCameraY: 1
+  _obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _pushAngleThreshold: 0.5
 --- !u!1 &539760391
 GameObject:
   m_ObjectHideFlags: 0
@@ -1456,10 +1472,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 064cc5c385c43c54db748aa7c7f914f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _mainCharacter: {fileID: 521882344}
-  _shodriCharacter: {fileID: 1215727736}
+  _toggleKey: 113
+  _quarkyCharacter: {fileID: 0}
+  _shrodriCharacter: {fileID: 0}
+  _collapseGlasses: {fileID: 0}
   _thirdPersonCamera: {fileID: 167813214}
   _firstPersonCamera: {fileID: 919058230}
+  _ghostLayerName: Ghost
+  _invalidRecombineMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &721799476
 GameObject:
   m_ObjectHideFlags: 0
@@ -2396,11 +2418,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c7e8762abb0dc944823de586c015d2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _topSpeed: 8
-  _acceleration: 20
-  _deceleration: 25
-  _turnSmoothTime: 0.1
-  _cameraTransform: {fileID: 167813213}
 --- !u!1 &1217940503
 GameObject:
   m_ObjectHideFlags: 0
