@@ -10196,6 +10196,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4691436845985368086, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 5997622078254806363, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
       propertyPath: m_Name
       value: Enemy_Jumping
@@ -28238,6 +28242,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
       value: Enemy_Base (3)
@@ -33195,6 +33203,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4691436845985368086, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 5997622078254806363, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
       propertyPath: m_Name
       value: Enemy_Jumping
@@ -35977,6 +35989,10 @@ PrefabInstance:
     - target: {fileID: 1830702594170517361, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4691436845985368086, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
+      propertyPath: _bounceForce
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5997622078254806363, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
       propertyPath: m_Name
@@ -41793,6 +41809,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
       value: Enemy_Base
@@ -43179,6 +43199,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
       value: Enemy_Base (6)
@@ -44112,6 +44136,10 @@ PrefabInstance:
     - target: {fileID: 4219232289140543500, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
@@ -60895,6 +60923,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1434044999}
     m_Modifications:
+    - target: {fileID: 2154998653581408732, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 8140768584959008915, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
       propertyPath: m_Name
       value: Enemy_Ranged
@@ -74591,6 +74623,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
       value: Enemy_Base (1)
@@ -74774,6 +74810,10 @@ PrefabInstance:
     - target: {fileID: 4219232289140543500, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
@@ -77367,6 +77407,10 @@ PrefabInstance:
     - target: {fileID: 4219232289140543500, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
@@ -80019,6 +80063,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1764276665}
     m_Modifications:
+    - target: {fileID: 2154998653581408732, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 8140768584959008915, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
       propertyPath: m_Name
       value: Enemy_Ranged (2)
@@ -113285,6 +113333,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
       value: Enemy_Base (5)
@@ -114594,6 +114646,10 @@ PrefabInstance:
     - target: {fileID: 1830702594170517361, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4691436845985368086, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
+      propertyPath: _bounceForce
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5997622078254806363, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
       propertyPath: m_Name
@@ -134668,6 +134724,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
       value: Enemy_Base (9)
@@ -140629,6 +140689,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
       value: Enemy_Base (1)
@@ -145149,6 +145213,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2103422728}
     m_Modifications:
+    - target: {fileID: 2154998653581408732, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 8140768584959008915, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
       propertyPath: m_Name
       value: Enemy_Ranged (2)
@@ -145472,9 +145540,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _checkpointManager: {fileID: 0}
+  _characterSwapManager: {fileID: 0}
   _fallbackSpawnPoint: {fileID: 0}
   _playerTag: Player
   _resetHealthOnFall: 1
+  _onlyRecallShrodriOnFall: 1
 --- !u!65 &1698891968
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -145593,6 +145663,10 @@ PrefabInstance:
     - target: {fileID: 4219232289140543500, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
@@ -148243,6 +148317,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1764276665}
     m_Modifications:
+    - target: {fileID: 2154998653581408732, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 8140768584959008915, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
       propertyPath: m_Name
       value: Enemy_Ranged
@@ -159882,6 +159960,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
       value: Enemy_Base
@@ -164596,9 +164678,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _checkpointManager: {fileID: 0}
+  _characterSwapManager: {fileID: 0}
   _fallbackSpawnPoint: {fileID: 0}
   _playerTag: Player
   _resetHealthOnFall: 1
+  _onlyRecallShrodriOnFall: 1
 --- !u!65 &1885878115
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -168437,6 +168521,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5444428452360758412, guid: b832da8493612a54bb705faf11218bcf, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 7477855569090350347, guid: b832da8493612a54bb705faf11218bcf, type: 3}
       propertyPath: m_Name
       value: Enemy_Base (8)
@@ -169101,6 +169189,10 @@ PrefabInstance:
     - target: {fileID: 1830702594170517361, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4691436845985368086, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
+      propertyPath: _bounceForce
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5997622078254806363, guid: baa0b2d93f457234c9d239accde07c7f, type: 3}
       propertyPath: m_Name
@@ -174154,6 +174246,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1764276665}
     m_Modifications:
+    - target: {fileID: 2154998653581408732, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 8140768584959008915, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
       propertyPath: m_Name
       value: Enemy_Ranged (1)
@@ -174585,6 +174681,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2103422728}
     m_Modifications:
+    - target: {fileID: 2154998653581408732, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
+      propertyPath: _bounceForce
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 8140768584959008915, guid: ad2f30ed5689645419decdfdc7263560, type: 3}
       propertyPath: m_Name
       value: Enemy_Ranged (1)

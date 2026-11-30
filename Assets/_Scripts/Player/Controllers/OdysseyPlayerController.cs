@@ -629,4 +629,18 @@ public class OdysseyPlayerController : MonoBehaviour
         _controlsLocked = locked;
         if (locked) ResetMovementState();
     }
+
+    public void Bounce(float bounceVelocity)
+    {
+        if (_isDashing) EndDash();
+
+        _isGrounded = false;
+        _wasGrounded = false;
+        _hasValidGroundContact = false;
+        _isJumping = true;
+        _movementLockEndTime = 0f;
+        _velocity.y = bounceVelocity;
+
+        OnJump?.Invoke();
+    }
 }

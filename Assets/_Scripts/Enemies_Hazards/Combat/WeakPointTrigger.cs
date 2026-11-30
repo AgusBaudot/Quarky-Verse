@@ -10,7 +10,9 @@ namespace Enemies_Hazards
     public class WeakPointTrigger : MonoBehaviour
     {
         [SerializeField] private AIAgent _agent;
-        [SerializeField] private float _bounceForce = 10f;
+        [SerializeField] private float _bounceForce = 12f;
+
+        private bool _hasTriggered;
 
         private void Awake()
         {
@@ -18,18 +20,25 @@ namespace Enemies_Hazards
             GetComponent<Collider>().isTrigger = true;
         }
 
+        private void OnEnable()
+        {
+            _hasTriggered = false;
+        }
+
         private void OnTriggerEnter(Collider other)
         {
-            if (other.CompareTag("Player"))
-            {
-                OdysseyPlayerController player = other.GetComponent<OdysseyPlayerController>();
+            if (_hasTriggered) return;
 
-                if (player != null && player.VerticalVelocity < 0f)
-                {
-                    //TODO: player impulse when stepping over enemy.
-                    
+            OdysseyPlayerController player = other.GetComponentInParent<OdysseyPlayerController>();
+            if (player == null || !player.CompareTag("Player")) return;
+
+            if (player.VerticalVelocity < 0f)
+            {
+                _hasTriggered = true;
+                player.Bounce(_bounceForce);
+
+                if (_agent != null)
                     _agent.TakeDamage();
-                }
             }
         }
     }
