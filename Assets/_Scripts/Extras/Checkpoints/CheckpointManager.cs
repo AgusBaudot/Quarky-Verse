@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class CheckpointManager : MonoBehaviour
@@ -20,10 +21,12 @@ public class CheckpointManager : MonoBehaviour
     private Vector3 _checkpointPosition;
     private Quaternion _checkpointRotation;
     private bool _hasCheckpoint;
+    private Coroutine _teleportRoutine;
 
     private void Awake()
     {
         if (_player == null && _playerHealth != null) _player = _playerHealth.transform;
+        if (_playerHealth == null && _player != null) _playerHealth = _player.GetComponentInParent<PlayerHealth>();
 
         if (_player == null)
         {
@@ -60,15 +63,19 @@ public class CheckpointManager : MonoBehaviour
 
     public void RespawnPlayer()
     {
-        RespawnPlayer(false);
+        bool shouldResetHealth = _playerHealth != null && _playerHealth.IsDead;
+        RespawnPlayer(shouldResetHealth);
     }
 
     public void RespawnPlayer(bool resetHealth)
     {
+        // Solo permite restaurar vida si el jugador murió (HP == 0); si cayó al vacío vivo, conserva su vida actual
+        bool allowHealthReset = resetHealth && _playerHealth != null && _playerHealth.IsDead;
+
         Vector3 spawnPosition = _hasCheckpoint ? _checkpointPosition : GetCentralPosition();
         Quaternion spawnRotation = _hasCheckpoint ? _checkpointRotation : GetCentralRotation();
 
-        TeleportPlayerTo(spawnPosition, spawnRotation, resetHealth);
+        TeleportPlayerTo(spawnPosition, spawnRotation, allowHealthReset);
         Debug.Log($"Respawn: checkpoint activo={_hasCheckpoint}, destino={spawnPosition}", this);
     }
 
@@ -90,10 +97,44 @@ public class CheckpointManager : MonoBehaviour
 
     private void TeleportPlayerTo(Vector3 position, Quaternion rotation, bool resetHealth)
     {
-        if (_characterSwapManager != null) _characterSwapManager.ReturnToMainCharacter();
-        if (_player == null) return;
+        if (_teleportRoutine != null)
+            StopCoroutine(_teleportRoutine);
 
-        if (_playerController != null) _playerController.ResetMovementState();
+        _teleportRoutine = StartCoroutine(TeleportRoutine(position, rotation, resetHealth));
+    }
+
+    private IEnumerator TeleportRoutine(Vector3 position, Quaternion rotation, bool resetHealth)
+    {
+        if (_characterSwapManager != null)
+            _characterSwapManager.ReturnToMainCharacter();
+
+        if (_player == null)
+        {
+            _teleportRoutine = null;
+            yield break;
+        }
+
+        if (_playerController != null)
+            _playerController.ResetMovementState();
+
+        ApplyTransformAndController(position, rotation);
+
+        yield return new WaitForFixedUpdate();
+        ApplyTransformAndController(position, rotation);
+
+        if (_playerController != null)
+            _playerController.ResetMovementState();
+
+        if (resetHealth && _playerHealth != null)
+            _playerHealth.ResetHealth();
+
+        _teleportRoutine = null;
+    }
+
+    private void ApplyTransformAndController(Vector3 position, Quaternion rotation)
+    {
+        if (_characterController == null && _player != null)
+            _characterController = _player.GetComponent<CharacterController>();
 
         bool controllerWasEnabled = _characterController != null && _characterController.enabled;
         if (controllerWasEnabled) _characterController.enabled = false;
@@ -102,8 +143,6 @@ public class CheckpointManager : MonoBehaviour
         Physics.SyncTransforms();
 
         if (controllerWasEnabled) _characterController.enabled = true;
-
-        if (resetHealth && _playerHealth != null) _playerHealth.ResetHealth();
     }
 
     private Vector3 GetCentralPosition()
