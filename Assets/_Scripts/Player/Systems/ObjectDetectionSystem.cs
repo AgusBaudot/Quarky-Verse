@@ -14,16 +14,25 @@ public class ObjectDetectionSystem : MonoBehaviour
     private IInteractable _currentInteractable;
     private IHighlightable _currentHighlight;
 
+    private void Awake()
+    {
+        if (_camera == null)
+        {
+            _camera = Camera.main;
+        }
+    }
+
     void Update()
     {
         DetectObject();
         if (Input.GetKeyDown(KeyCode.E) && !(_currentInteractable is ActionButton)) Interact();
         if (Input.GetKeyDown(KeyCode.F) && _currentInteractable is ActionButton) Interact();
-        
     }
 
     private void DetectObject()
     {
+        if (_camera == null) return;
+
         Ray ray = new Ray(_camera.transform.position, _camera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, _detectDistance, _interactionMask))
         {
@@ -50,7 +59,7 @@ public class ObjectDetectionSystem : MonoBehaviour
     {
         if (_currentInteractable is ActionButton button)
         {
-            float distance = Vector3.Distance(transform.position,button.transform.position);
+            float distance = Vector3.Distance(transform.position, button.transform.position);
             if (distance <= button.InteractionRange) button.OnInteract();
             return;
         }

@@ -14,6 +14,7 @@ public class CharacterSwapManager : MonoBehaviour
     public ControlMode CurrentMode { get; private set; } = ControlMode.Quarky;
     public bool IsSeparated => CurrentMode == ControlMode.Shrodri;
     public Vector3 LastValidPosition { get; private set; }
+    public OdysseyPlayerController QuarkyCharacter => _quarkyCharacter;
 
     [Header("Input")]
     [SerializeField] private KeyCode _toggleKey = KeyCode.Q;
@@ -66,6 +67,15 @@ public class CharacterSwapManager : MonoBehaviour
         }
     }
 
+    public bool IsQuarkyCollider(Collider col)
+    {
+        if (col == null || _quarkyCharacter == null) return false;
+        if (CurrentMode != ControlMode.Quarky) return false;
+
+        return col.transform == _quarkyCharacter.transform ||
+               col.transform.IsChildOf(_quarkyCharacter.transform);
+    }
+
     public void SwitchControl()
     {
         if (_controlsLocked) return;
@@ -96,7 +106,6 @@ public class CharacterSwapManager : MonoBehaviour
 
     public void ReturnToMainCharacter()
     {
-        // Fuerza el regreso a Quarky sin chequear CanRecombine() porque va a respawnear en el checkpoint
         if (CurrentMode != ControlMode.Quarky)
         {
             ApplyControlMode(ControlMode.Quarky);

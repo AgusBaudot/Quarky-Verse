@@ -6,7 +6,7 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     public static PlayerHealth Instance { get; private set; }
-    public static event Action<int, int> OnHealthChanged; // <--- NUEVO EVENTO
+    public static event Action<int, int> OnHealthChanged;
 
     [Header("Health")]
     [SerializeField] private int _maxHealth = 100;
@@ -51,7 +51,7 @@ public class PlayerHealth : MonoBehaviour
         _characterSwapManager = FindObjectOfType<CharacterSwapManager>();
         Instance = this;
         _currentHealth = _maxHealth;
-        OnHealthChanged?.Invoke(_currentHealth, _maxHealth); // <--- NOTIFICA INICIO
+        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
     }
 
     public void TakeDamage(int damage)
@@ -65,7 +65,7 @@ public class PlayerHealth : MonoBehaviour
 
         _currentHealth -= damage;
         _currentHealth = Mathf.Max(_currentHealth, 0);
-        OnHealthChanged?.Invoke(_currentHealth, _maxHealth); // <--- NOTIFICA DAÑO
+        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
         Debug.Log($"Player recibió {damage} de daño. HP: {_currentHealth}/{_maxHealth}");
 
         if (_currentHealth <= 0)
@@ -73,6 +73,9 @@ public class PlayerHealth : MonoBehaviour
             Die();
             return;
         }
+
+        if (GameAudioManager.Instance != null)
+            GameAudioManager.Instance.PlaySound("Player_Damage");
 
         ApplyKnockback(sourcePosition);
 
@@ -199,6 +202,10 @@ public class PlayerHealth : MonoBehaviour
     {
         if (_isDead) return;
         _isDead = true;
+
+        if (GameAudioManager.Instance != null)
+            GameAudioManager.Instance.PlaySound("Player_Death");
+
         SetPlayerControlsLocked(true);
         _isInvulnerable = false;
 
@@ -247,7 +254,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (_isDead) return;
         _currentHealth = Mathf.Min(_currentHealth + amount, _maxHealth);
-        OnHealthChanged?.Invoke(_currentHealth, _maxHealth); // <--- NOTIFICA CURACIÓN
+        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
     }
 
     public void ResetHealth()
@@ -255,7 +262,7 @@ public class PlayerHealth : MonoBehaviour
         _currentHealth = _maxHealth;
         _isDead = false;
         _isInvulnerable = false;
-        OnHealthChanged?.Invoke(_currentHealth, _maxHealth); // <--- NOTIFICA RESPAWN
+        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
 
         if (_invulnerabilityCoroutine != null)
         {

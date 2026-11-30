@@ -53,7 +53,10 @@ namespace Enemies_Hazards
                 IsTargetInDetectionRange = inRange;
 
                 if (inRange)
+                {
+                    GameAudioManager.Instance?.PlaySoundAtPosition("Enemy_Alert", transform.position);
                     OnTargetSpotted?.Invoke();
+                }
                 else
                 {
                     _attackComponent?.CancelAttack();
@@ -81,6 +84,8 @@ namespace Enemies_Hazards
                 return;
 
             _isDefeated = true;
+
+            GameAudioManager.Instance?.PlaySoundAtPosition("Enemy_Hurt", transform.position);
 
             _locomotionComponent?.DisableLocomotion();
             _attackComponent?.CancelAttack();

@@ -8,7 +8,7 @@ public class CheckpointManager : MonoBehaviour
     [SerializeField] private CharacterSwapManager _characterSwapManager;
 
     [Header("Checkpoint Central (Principal)")]
-    [SerializeField, Tooltip("Arrastr· ac· el Checkpoint central/inicial del nivel")]
+    [SerializeField, Tooltip("Arrastr√° ac√° el Checkpoint central/inicial del nivel")]
     private Transform _centralCheckpoint;
 
     private CharacterController _characterController;
@@ -23,13 +23,11 @@ public class CheckpointManager : MonoBehaviour
 
     private void Awake()
     {
-        if (_characterSwapManager == null) _characterSwapManager = FindObjectOfType<CharacterSwapManager>();
-        if (_playerHealth == null) _playerHealth = FindObjectOfType<PlayerHealth>();
         if (_player == null && _playerHealth != null) _player = _playerHealth.transform;
 
         if (_player == null)
         {
-            Debug.LogError("CheckpointManager: asign· el jugador en el Inspector.", this);
+            Debug.LogError("CheckpointManager: asign√° el jugador en el Inspector.", this);
             return;
         }
 
@@ -62,7 +60,7 @@ public class CheckpointManager : MonoBehaviour
 
     public void RespawnPlayer()
     {
-        RespawnPlayer(true);
+        RespawnPlayer(false);
     }
 
     public void RespawnPlayer(bool resetHealth)
@@ -74,7 +72,7 @@ public class CheckpointManager : MonoBehaviour
         Debug.Log($"Respawn: checkpoint activo={_hasCheckpoint}, destino={spawnPosition}", this);
     }
 
-    public void ReturnToCentralCheckpoint(bool resetActiveCheckpoint = true, bool resetHealth = true)
+    public void ReturnToCentralCheckpoint(bool resetActiveCheckpoint = true, bool resetHealth = false)
     {
         Vector3 centralPos = GetCentralPosition();
         Quaternion centralRot = GetCentralRotation();

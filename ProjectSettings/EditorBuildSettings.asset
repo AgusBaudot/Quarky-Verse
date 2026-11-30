@@ -9,6 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 4d5b4438c265b734a8753dd0aaa1cc24
   - enabled: 1
-    path: Assets/Scenes/Game Design Scenes/BUILD.unity
-    guid: 0f1fa68d26d612e42b1dc2cfdb75d49c
+    path: Assets/Scenes/Game Design Scenes/Build.unity
+    guid: b9e21dd176d7df94ebb5601b4944d575
   m_configObjects: {}

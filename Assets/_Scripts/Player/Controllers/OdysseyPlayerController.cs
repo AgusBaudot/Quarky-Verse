@@ -40,8 +40,8 @@ public class OdysseyPlayerController : MonoBehaviour
     [SerializeField] private float _terminalVelocity = -20f;
     [SerializeField, Tooltip("Gravity applied while grounded to prevent bouncing down slopes")]
     private float _groundedGravity = -2f;
-    [SerializeField, Tooltip("Time the player is locked in place after landing to prevent sliding")]
-    private float _landingPauseDuration = 0.15f;
+    [SerializeField, Tooltip("Time the player is locked in place after landing (0 = keep momentum)")]
+    private float _landingPauseDuration = 0f;
 
     [Header("Dash")]
     [SerializeField] private float _dashSpeed = 24f;
@@ -51,7 +51,9 @@ public class OdysseyPlayerController : MonoBehaviour
 
     [Header("Ground Detection")]
     [SerializeField] private Transform _groundCheck;
-    [SerializeField] private float _groundDistance = 0.3f;
+    [SerializeField] private float _groundDistance = 0.35f;
+    [SerializeField, Range(0f, 89f), Tooltip("√Ångulo m√°ximo de inclinaci√≥n considerado piso caminable")]
+    private float _maxGroundAngle = 55f;
     [SerializeField] private LayerMask _groundMask;
 
     [Header("References")]
@@ -66,15 +68,15 @@ public class OdysseyPlayerController : MonoBehaviour
     private float _holdDistance = 2.5f;
     [SerializeField, Tooltip("Altura del pivote desde los pies del personaje")]
     private float _holdHeightOffset = 1.2f;
-    [SerializeField, Tooltip("QuÈ tan r·pido sigue la mira (m·s alto = menos delay)")]
+    [SerializeField, Tooltip("Qu√© tan r√°pido sigue la mira (m√°s alto = menos delay)")]
     private float _holdFollowSpeed = 20f;
-    [SerializeField, Tooltip("Velocidad m·xima de la caja para evitar que atraviese paredes")]
+    [SerializeField, Tooltip("Velocidad m√°xima de la caja para evitar que atraviese paredes")]
     private float _maxHoldVelocity = 25f;
-    [SerializeField, Tooltip("Radio mÌnimo para rodear al jugador en giros bruscos")]
+    [SerializeField, Tooltip("Radio m√≠nimo para rodear al jugador en giros bruscos")]
     private float _playerAvoidRadius = 1.1f;
-    [SerializeField, Tooltip("Si la caja queda trabada atr·s de una pared y te alej·s m·s que esto, se suelta")]
+    [SerializeField, Tooltip("Si la caja queda trabada atr√°s de una pared y te alej√°s m√°s que esto, se suelta")]
     private float _maxBreakDistance = 4.5f;
-    [SerializeField, Tooltip("Si est· activo, la caja solo gira horizontalmente con la c·mara sin inclinarse")]
+    [SerializeField, Tooltip("Si est√° activo, la caja solo gira horizontalmente con la c√°mara sin inclinarse")]
     private bool _rotateWithCameraY = true;
     [SerializeField, Tooltip("Capas que frenan la caja (excluir la capa Player)")]
     private LayerMask _obstacleMask = ~0;
@@ -90,6 +92,7 @@ public class OdysseyPlayerController : MonoBehaviour
     private bool _wasGrounded;
     private bool _isJumping;
     private bool _isJumpPressed;
+    private bool _hasValidGroundContact;
 
     private float _gravity;
     private float _initialJumpVelocity;
@@ -109,11 +112,14 @@ public class OdysseyPlayerController : MonoBehaviour
     private void Awake()
     {
         _controller = GetComponent<CharacterController>();
+        _controller.slopeLimit = _maxGroundAngle;
         InitializeJumpVariables();
     }
 
     private void OnValidate()
     {
+        if (_controller == null) _controller = GetComponent<CharacterController>();
+        if (_controller != null) _controller.slopeLimit = _maxGroundAngle;
         InitializeJumpVariables();
     }
 
@@ -138,6 +144,7 @@ public class OdysseyPlayerController : MonoBehaviour
         }
 
         HandlePush();
+        _hasValidGroundContact = false;
     }
 
     private void FixedUpdate()
@@ -150,18 +157,48 @@ public class OdysseyPlayerController : MonoBehaviour
         }
     }
 
+    private bool CheckGrounded()
+    {
+        if (_velocity.y > 0.1f) return false;
+
+        Vector3 checkOrigin = _groundCheck != null ? _groundCheck.position : transform.position;
+
+        // 1. Chequeo por SphereCast para evaluar el √°ngulo de la superficie
+        Vector3 castStart = checkOrigin + Vector3.up * 0.25f;
+        float castRadius = Mathf.Max(0.15f, _controller.radius * 0.85f);
+        if (Physics.SphereCast(castStart, castRadius, Vector3.down, out RaycastHit hit, _groundDistance + 0.25f, _groundMask, QueryTriggerInteraction.Ignore))
+        {
+            if (Vector3.Angle(hit.normal, Vector3.up) <= _maxGroundAngle)
+            {
+                return true;
+            }
+        }
+
+        // 2. Contacto directo registrado por el CharacterController dentro del √°ngulo permitido
+        if (_hasValidGroundContact)
+        {
+            return true;
+        }
+
+        // 3. Fallback por esfera en los pies (ignorando triggers)
+        return Physics.CheckSphere(checkOrigin, _groundDistance, _groundMask, QueryTriggerInteraction.Ignore);
+    }
+
     private void HandleGravityAndJump()
     {
         _wasGrounded = _isGrounded;
-        _isGrounded = Physics.CheckSphere(_groundCheck.position, _groundDistance, _groundMask);
+        _isGrounded = CheckGrounded();
 
         if (!_wasGrounded && _isGrounded && _velocity.y <= 0f)
         {
             _isJumping = false;
             OnLand?.Invoke();
 
-            _movementLockEndTime = Time.time + _landingPauseDuration;
-            _currentMoveVelocity = Vector3.zero;
+            if (_landingPauseDuration > 0f)
+            {
+                _movementLockEndTime = Time.time + _landingPauseDuration;
+                _currentMoveVelocity = Vector3.zero;
+            }
         }
 
         _isJumpPressed = Input.GetKey(KeyCode.Space);
@@ -338,7 +375,7 @@ public class OdysseyPlayerController : MonoBehaviour
 
             if (IsStandingOnObject(pickable))
             {
-                Debug.Log("No se puede agarrar un objeto sobre el que est·s parado.");
+                Debug.Log("No se puede agarrar un objeto sobre el que est√°s parado.");
                 return;
             }
 
@@ -507,6 +544,12 @@ public class OdysseyPlayerController : MonoBehaviour
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
+        if (((1 << hit.gameObject.layer) & _groundMask) != 0 &&
+            Vector3.Angle(hit.normal, Vector3.up) <= _maxGroundAngle)
+        {
+            _hasValidGroundContact = true;
+        }
+
         PushableObject pushable = hit.collider.GetComponent<PushableObject>();
 
         if (pushable == null)
@@ -551,6 +594,7 @@ public class OdysseyPlayerController : MonoBehaviour
 
         transform.position = position;
         transform.rotation = rotation;
+        Physics.SyncTransforms();
 
         if (_controller != null)
             _controller.enabled = true;
@@ -577,6 +621,7 @@ public class OdysseyPlayerController : MonoBehaviour
         _isJumpPressed = false;
         _dashDirection = Vector3.zero;
         _movementLockEndTime = 0f;
+        _hasValidGroundContact = false;
     }
 
     public void SetControlsLocked(bool locked)

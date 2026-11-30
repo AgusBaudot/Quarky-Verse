@@ -21,6 +21,9 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private GameObject _optionsPanel;
     [SerializeField] private GameObject _creditsPanel;
 
+    [Header("Transition (Opcional)")]
+    [SerializeField] private ShaderSceneFader _screenFader;
+
     private void Start()
     {
         if (_continueButton != null)
@@ -70,12 +73,18 @@ public class MainMenuController : MonoBehaviour
 
     public void ContinueGame()
     {
-        SceneNavigationSystem.Instance.LoadScene(_continueScene);
+        if (_screenFader != null)
+            _screenFader.FadeAndLoadScene(_continueScene);
+        else
+            SceneNavigationSystem.Instance.LoadScene(_continueScene);
     }
 
     public void ConfirmNewGame()
     {
-        SceneNavigationSystem.Instance.LoadScene(_newGameScene);
+        if (_screenFader != null)
+            _screenFader.FadeAndLoadScene(_newGameScene);
+        else
+            SceneNavigationSystem.Instance.LoadScene(_newGameScene);
     }
 
     public void ConfirmQuit()

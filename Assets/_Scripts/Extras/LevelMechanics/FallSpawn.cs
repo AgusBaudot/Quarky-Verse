@@ -4,24 +4,35 @@ public class FallSpawn : MonoBehaviour
 {
     [Header("Referencias")]
     [SerializeField] private CheckpointManager _checkpointManager;
+    [SerializeField] private CharacterSwapManager _characterSwapManager;
     [SerializeField, Tooltip("Opcional: solo se usa si no hay CheckpointManager en la escena")]
     private Transform _fallbackSpawnPoint;
 
-    [Header("ConfiguraciÛn")]
-    [SerializeField, Tooltip("Tag que tiene el objeto del Jugador")]
+    [Header("Configuraci√≥n")]
+    [SerializeField, Tooltip("Tag que tiene el objeto de Quarky")]
     private string _playerTag = "Player";
-    [SerializeField, Tooltip("Si est· activo, al caer tambiÈn restaura la vida al m·ximo")]
-    private bool _resetHealthOnFall = true;
-
-    private void Awake()
-    {
-        if (_checkpointManager == null)
-            _checkpointManager = FindObjectOfType<CheckpointManager>();
-    }
+    [SerializeField, Tooltip("Si est√° activo, al caer Quarky tambi√©n restaura la vida al m√°ximo")]
+    private bool _resetHealthOnFall = false;
+    [SerializeField, Tooltip("Si cae Shrodri, solo vuelve a Quarky sin teletransportar a Quarky al checkpoint")]
+    private bool _onlyRecallShrodriOnFall = true;
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag(_playerTag)) return;
+        // 1. Si el que cay√≥ es Shrodri, devolver el control a Quarky
+        if (_characterSwapManager != null && _characterSwapManager.IsSeparated)
+        {
+            if (other.GetComponentInParent<OdysseyPlayerController>() != null)
+            {
+                if (_onlyRecallShrodriOnFall)
+                {
+                    _characterSwapManager.ReturnToMainCharacter();
+                    return;
+                }
+            }
+        }
+
+        // 2. Si el que cay√≥ es Quarky, hacer respawn en el checkpoint
+        if (!IsPlayer(other)) return;
 
         if (_checkpointManager != null)
         {
@@ -29,8 +40,17 @@ public class FallSpawn : MonoBehaviour
         }
         else
         {
-            TeleportToFallback(other.gameObject);
+            Transform playerRoot = other.transform.root != null ? other.transform.root : other.transform;
+            TeleportToFallback(playerRoot.gameObject);
         }
+    }
+
+    private bool IsPlayer(Collider other)
+    {
+        if (other.CompareTag(_playerTag)) return true;
+        if (other.attachedRigidbody != null && other.attachedRigidbody.CompareTag(_playerTag)) return true;
+        if (other.transform.root != null && other.transform.root.CompareTag(_playerTag)) return true;
+        return false;
     }
 
     private void TeleportToFallback(GameObject player)

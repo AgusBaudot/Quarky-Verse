@@ -119,7 +119,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _checkpointManager: {fileID: 0}
+  _characterSwapManager: {fileID: 0}
+  _transitionController: {fileID: 0}
   _playerTag: Player
+  _starsToComplete: 6
+  _mainMenuScene: MainMenu
+  _menuReturnDelay: 1
   _returnDelay: 0.7
   _resetActiveCheckpoint: 1
   _resetHealthOnReturn: 1

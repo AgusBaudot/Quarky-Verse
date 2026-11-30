@@ -11,17 +11,19 @@ public class StarCollectible : MonoBehaviour
 
     [Header("Referencias")]
     [SerializeField] private CheckpointManager _checkpointManager;
+    [SerializeField] private CharacterSwapManager _characterSwapManager;
+    [SerializeField] private ScreenTransitionController _transitionController;
     [SerializeField] private string _playerTag = "Player";
 
     [Header("Fin de Nivel (6 Estrellas)")]
     [SerializeField] private int _starsToComplete = 6;
-    [SerializeField] private string _mainMenuScene = "Main Menu";
+    [SerializeField] private string _mainMenuScene = "MainMenu";
     [SerializeField, Tooltip("Pequeña pausa antes de volver al MainMenu para ver la 6ta estrella encenderse en el HUD")]
     private float _menuReturnDelay = 1f;
 
     [Header("Comportamiento")]
-    [SerializeField, Tooltip("Tiempo en segundos antes de teletransportarte al Checkpoint Central (0 = instantáneo)")]
-    private float _returnDelay = 0f;
+    [SerializeField, Tooltip("Tiempo en segundos antes de iniciar la transición de regreso al Checkpoint Central")]
+    private float _returnDelay = 0.25f;
     [SerializeField, Tooltip("Si está activo, borra el último checkpoint intermedio al volver al central")]
     private bool _resetActiveCheckpoint = true;
     [SerializeField, Tooltip("Si está activo, restaura la vida al agarrar la estrella")]
@@ -35,15 +37,12 @@ public class StarCollectible : MonoBehaviour
     private void Awake()
     {
         GetComponent<Collider>().isTrigger = true;
-
-        if (_checkpointManager == null)
-            _checkpointManager = FindObjectOfType<CheckpointManager>();
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (_isCollected) return;
-        if (!IsPlayer(other)) return;
+        if (!IsQuarky(other)) return;
 
         _isCollected = true;
         TotalStarsCollected++;
@@ -53,40 +52,83 @@ public class StarCollectible : MonoBehaviour
 
         Debug.Log($"Estrella recogida: {name}. Total: {TotalStarsCollected}/{_starsToComplete}");
 
-        // Si ya completó las 6 estrellas, vuelve al MainMenu
         if (TotalStarsCollected >= _starsToComplete)
         {
             StartCoroutine(CompleteLevelRoutine());
             return;
         }
 
-        if (_returnDelay <= 0f)
-        {
-            ReturnAndDestroy();
-        }
-        else
-        {
-            StartCoroutine(CollectRoutine());
-        }
+        StartCoroutine(CollectAndTransitionRoutine());
     }
 
     private IEnumerator CompleteLevelRoutine()
     {
         HideVisualsAndCollider();
 
+        if (_characterSwapManager != null)
+            _characterSwapManager.SetControlsLocked(true);
+
         if (_menuReturnDelay > 0f)
             yield return new WaitForSeconds(_menuReturnDelay);
+
+        ScreenTransitionController transition = GetTransitionController();
+        if (transition != null)
+        {
+            yield return transition.CloseScreen();
+        }
 
         ResetStarCounter();
         SceneNavigationSystem.Instance.LoadScene(_mainMenuScene);
         Destroy(gameObject);
     }
 
-    private IEnumerator CollectRoutine()
+    private IEnumerator CollectAndTransitionRoutine()
     {
         HideVisualsAndCollider();
-        yield return new WaitForSeconds(_returnDelay);
-        ReturnAndDestroy();
+
+        if (_characterSwapManager != null)
+            _characterSwapManager.SetControlsLocked(true);
+
+        if (_returnDelay > 0f)
+            yield return new WaitForSeconds(_returnDelay);
+
+        ScreenTransitionController transition = GetTransitionController();
+        if (transition != null)
+        {
+            yield return transition.PlayTransition(
+                onScreenClosed: TeleportPlayerToCentral,
+                onTransitionFinished: () =>
+                {
+                    if (_characterSwapManager != null)
+                        _characterSwapManager.SetControlsLocked(false);
+                }
+            );
+        }
+        else
+        {
+            TeleportPlayerToCentral();
+            if (_characterSwapManager != null)
+                _characterSwapManager.SetControlsLocked(false);
+        }
+
+        Destroy(gameObject);
+    }
+
+    private void TeleportPlayerToCentral()
+    {
+        if (_checkpointManager != null)
+        {
+            _checkpointManager.ReturnToCentralCheckpoint(_resetActiveCheckpoint, _resetHealthOnReturn);
+        }
+        else
+        {
+            Debug.LogWarning($"StarCollectible ({name}): falta asignar CheckpointManager en el Inspector.", this);
+        }
+    }
+
+    private ScreenTransitionController GetTransitionController()
+    {
+        return _transitionController != null ? _transitionController : ScreenTransitionController.Instance;
     }
 
     private void HideVisualsAndCollider()
@@ -96,27 +138,17 @@ public class StarCollectible : MonoBehaviour
             r.enabled = false;
     }
 
-    private void ReturnAndDestroy()
+    private bool IsQuarky(Collider other)
     {
-        if (_checkpointManager != null)
+        if (_characterSwapManager != null)
         {
-            _checkpointManager.ReturnToCentralCheckpoint(_resetActiveCheckpoint, _resetHealthOnReturn);
-        }
-        else
-        {
-            Debug.LogWarning($"StarCollectible ({name}): no se encontró CheckpointManager.", this);
+            return _characterSwapManager.IsQuarkyCollider(other);
         }
 
-        Destroy(gameObject);
-    }
-
-    private bool IsPlayer(Collider other)
-    {
+        // Fallback por tag si no se asignó CharacterSwapManager (asegurate de que Shrodri no tenga tag "Player")
         if (other.CompareTag(_playerTag)) return true;
-        if (other.GetComponentInParent<OdysseyPlayerController>() != null) return true;
-
-        CharacterController cc = other.GetComponentInParent<CharacterController>();
-        return cc != null && cc.CompareTag(_playerTag);
+        if (other.transform.root != null && other.transform.root.CompareTag(_playerTag)) return true;
+        return false;
     }
 
     public static void ResetStarCounter()

@@ -1,0 +1,190 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7699961012407734429
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8646300894316023135}
+  - component: {fileID: 5060819526319913897}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8646300894316023135
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7699961012407734429}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.504219, y: 26.556501, z: -116.77304}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5060819526319913897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7699961012407734429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0ca6032def22ce41b233517e1d019f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _quarkyController: {fileID: 0}
+  _shrodriController: {fileID: 0}
+  _characterSwapManager: {fileID: 0}
+  _backgroundMusic: {fileID: 8300000, guid: 47b41a87f797fca41a030563d96b90ce, type: 3}
+  _musicVolume: 0.2
+  _musicMixerGroup: {fileID: 0}
+  _sfxPoolSize: 14
+  _sounds:
+  - id: Quarky_Jump
+    clips:
+    - {fileID: 8300000, guid: 524402593f8a6b4429e4bba694e2fb71, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Quarky_Land
+    clips:
+    - {fileID: 8300000, guid: 76b0a25373b85d149831f2b89b58358d, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Shrodri_Jump
+    clips:
+    - {fileID: 8300000, guid: ea0d5dbca05de6947a834efe75f8a5a1, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Shrodri_Land
+    clips:
+    - {fileID: 8300000, guid: 0642a16f28fe3c342ae3801ed0fe7c58, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Swap_To_Shrodri
+    clips:
+    - {fileID: 8300000, guid: 40653b208b3c2d343ba43d1d6d588899, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Swap_To_Quarky
+    clips:
+    - {fileID: 8300000, guid: 31ea47b6f0edf4b40ac915b68bb66d00, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Star_Collected
+    clips:
+    - {fileID: 8300000, guid: 916db142f83fbff47827ce6d04e54a52, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Checkpoint_Activated
+    clips:
+    - {fileID: 8300000, guid: 3ce1bfba8175d4a4a84b865e2dd4d80b, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Player_Respawn
+    clips:
+    - {fileID: 8300000, guid: 138167f1b67a4994f9efcbdc16a533f4, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Player_Damage
+    clips:
+    - {fileID: 8300000, guid: beeb14de777ac9247a4295f6397543d4, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Player_Death
+    clips:
+    - {fileID: 8300000, guid: 53a29fb829c5efe4e97a1b4879ed9bc8, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Enemy_Alert
+    clips:
+    - {fileID: 8300000, guid: 6344de0dfc3b218499a62640a847cb57, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Enemy_Hurt
+    clips:
+    - {fileID: 8300000, guid: 01d9adf09dd861d4d851707f999d46af, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Character_Chatter
+    clips:
+    - {fileID: 8300000, guid: 02bba73bc8e160e4e870959151837028, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.18
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: UI_Click
+    clips:
+    - {fileID: 8300000, guid: 79ae586a0a111404eb60556bf03177a0, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Pause_Open
+    clips:
+    - {fileID: 8300000, guid: 00b9dae93bc43f446b9e45b3d2816034, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
+  - id: Pause_Close
+    clips:
+    - {fileID: 8300000, guid: ac75741d680c97d4691bcd33ae22c815, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    spatialBlend: 0
+    mixerGroup: {fileID: 0}
